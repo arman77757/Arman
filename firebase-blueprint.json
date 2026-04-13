@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Profil data pegawai GTK",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "nip": { "type": "string" },
+        "jabatan": { "type": "string" },
+        "pangkat": { "type": "string" },
+        "unitKerja": { "type": "string" },
+        "tugasTambahan": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Laporan capaian kinerja harian",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "category": { "type": "string" },
+        "activity": { "type": "string" },
+        "description": { "type": "string" },
+        "output": { "type": "string" },
+        "duration": { "type": "number" },
+        "evidence": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Terverifikasi"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "date", "activity", "category", "duration", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Data profil masing-masing pegawai"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Kumpulan laporan kinerja harian"
+    }
+  }
+}
